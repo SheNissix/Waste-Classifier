@@ -3,11 +3,13 @@ import json
 import streamlit as st
 from ultralytics import YOLO
 from PIL import Image
+from pathlib import Path
 
 
 # FILE PATHS
-MODEL_PATH = "best.pt"
-CONFIG_PATH = "model_config.json"
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "best.pt"
+CONFIG_PATH = BASE_DIR / "model_config.json"
 
 
 # PAGE CONFIGURATION
@@ -21,9 +23,15 @@ st.set_page_config(
 @st.cache_resource
 def load_model_and_config():
 
-    model = YOLO(MODEL_PATH)
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
 
-    with open(CONFIG_PATH) as f:
+    if not CONFIG_PATH.exists():
+        raise FileNotFoundError(f"Config file not found: {CONFIG_PATH}")
+
+    model = YOLO(str(MODEL_PATH))
+
+    with open(CONFIG_PATH, "r") as f:
         cfg = json.load(f)
 
     return model, cfg
