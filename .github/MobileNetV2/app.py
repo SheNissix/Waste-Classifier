@@ -41,6 +41,9 @@ def load_model_and_config():
 model, cfg = load_model_and_config()
 
 CLASS_NAMES = cfg["class_names"]
+DISPLAY_NAMES = {
+    "trash waste": "Miscellaneous"
+}
 THRESHOLD = cfg.get("threshold", 0.6)
 SIZE = cfg.get("input_size", 224)
 
