@@ -1,0 +1,7 @@
+
+{
+    "model_name": "YOLOv8n",
+    "input_size": 640,
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.7
+}
