@@ -41,9 +41,12 @@ def load_model_and_config():
 model, cfg = load_model_and_config()
 
 CLASS_NAMES = cfg["class_names"]
+
+# Display name adjustments
 DISPLAY_NAMES = {
     "trash waste": "Miscellaneous"
 }
+
 THRESHOLD = cfg.get("threshold", 0.6)
 SIZE = cfg.get("input_size", 224)
 
@@ -77,18 +80,29 @@ if file is not None:
 
     top = int(np.argmax(probs))
 
+    # Get display name
+    predicted_name = DISPLAY_NAMES.get(
+        CLASS_NAMES[top],
+        CLASS_NAMES[top]
+    )
+
     if probs[top] < THRESHOLD:
         st.warning(
-            f"Not sure (top guess: {CLASS_NAMES[top]}, "
+            f"Not sure (top guess: {predicted_name}, "
             f"{probs[top]:.0%}). Try a clearer photo."
         )
     else:
         st.success(
-            f"{CLASS_NAMES[top]} ({probs[top]:.0%})"
+            f"{predicted_name} ({probs[top]:.0%})"
         )
 
     st.subheader("Top 5 classes")
 
     for i in np.argsort(probs)[::-1][:5]:
-        st.write(f"{CLASS_NAMES[i]}: {probs[i]:.1%}")
+        display_name = DISPLAY_NAMES.get(
+            CLASS_NAMES[i],
+            CLASS_NAMES[i]
+        )
+
+        st.write(f"{display_name}: {probs[i]:.1%}")
         st.progress(float(probs[i]))
